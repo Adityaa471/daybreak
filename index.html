@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#08090c" />
+  <meta name="description" content="Daybreak is a calm, beautiful alarm clock that lives on your device." />
+  <meta name="color-scheme" content="dark" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Daybreak" />
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Daybreak — Alarm clock</title>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M18 8.4c0-3.3-2.7-6-6-6s-6 2.7-6 6c0 7-2.4 7-2.4 8.6h16.8C20.4 15.4 18 15.4 18 8.4Z" />
+      <path d="M9.7 20.5a2.6 2.6 0 0 0 4.6 0" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5" /><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" /></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.92 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.55 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.92a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.97 4.55h.02A1.7 1.7 0 0 0 10 3V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.02A1.7 1.7 0 0 0 21 10h.09a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.56 1.03Z" />
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3.5 6.5h17M8.5 6.5v13a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-13M6 6.5l1-3h10l1 3M10 11v6M14 11v6" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.2" />
+      <path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.4A8.8 8.8 0 0 1 9.6 3.5a9 9 0 1 0 10.9 10.9Z" /></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></symbol>
+    <symbol id="i-vibrate" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2" /><path d="M3 9v6M21 9v6M1.5 11v2M22.5 11v2" /></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" /></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 2.5v12M7.5 10l4.5 4.5L16.5 10" /><rect x="4" y="17" width="16" height="4" rx="2" /></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z" /></symbol>
+    <symbol id="i-snooze" viewBox="0 0 24 24"><path d="M4 8h6L4 16h6M14 5h6l-6 8h6" /></symbol>
+    <symbol id="i-alarm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 1.5M5 3 2.5 5.5M19 3l2.5 2.5M6.5 21l-1.5 1M17.5 21l1.5 1" /></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z" /></symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Daybreak home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-sun"></span>
+          <span class="brand-hand"></span>
+        </span>
+        <span class="brand-word">daybreak</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="btn btn--ghost install-btn" id="installBtn" type="button">
+          <svg class="icon"><use href="#i-install" /></svg>
+          <span>Install app</span>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="Settings">
+          <svg class="icon"><use href="#i-settings" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero" aria-labelledby="greeting">
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-sun"></div>
+          <div class="hero-ring hero-ring--1"></div>
+          <div class="hero-ring hero-ring--2"></div>
+          <div class="hero-ring hero-ring--3"></div>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="live-dot"></span>
+            <span id="greeting">Good evening</span>
+          </div>
+
+          <div class="clock-wrap">
+            <div class="clock" id="clock" aria-label="Current time">
+              <span id="clockTime">09:41</span><span class="clock-period" id="clockPeriod">PM</span>
+            </div>
+            <span class="clock-seconds" id="clockSeconds">24</span>
+          </div>
+
+          <p class="hero-date" id="heroDate">Friday, December 11</p>
+
+          <div class="next-alarm" id="nextAlarmCard">
+            <span class="next-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-bell" /></svg>
+            </span>
+            <div class="next-copy">
+              <span class="next-eyebrow">Next alarm</span>
+              <strong id="nextAlarmTitle">No alarms set</strong>
+              <span id="nextAlarmMeta">Add an alarm to start tomorrow on your terms.</span>
+            </div>
+            <button class="next-arrow" id="nextAlarmJump" type="button" aria-label="Go to alarms">
+              <svg class="icon"><use href="#i-arrow" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-footer">
+          <div class="hero-note">
+            <svg class="icon"><use href="#i-sparkle" /></svg>
+            <span>Small mornings, better days.</span>
+          </div>
+          <div class="hero-status" id="heroStatus">
+            <span class="status-dot"></span>
+            <span class="status-text">All quiet</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="alarms" id="alarmsSection" aria-labelledby="alarmsTitle">
+        <div class="section-head">
+          <div>
+            <h1 id="alarmsTitle">Your alarms</h1>
+            <p class="section-sub" id="alarmSummary">Nothing scheduled yet</p>
+          </div>
+          <button class="btn btn--primary add-btn" id="addAlarmBtn" type="button">
+            <svg class="icon"><use href="#i-plus" /></svg>
+            <span>Add alarm</span>
+          </button>
+        </div>
+
+        <div class="alarm-list" id="alarmList" role="list"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-orbit" aria-hidden="true">
+            <span class="empty-bell"><svg class="icon"><use href="#i-bell" /></svg></span>
+          </div>
+          <h2>No alarms yet</h2>
+          <p>Set your first alarm and let tomorrow begin softly.</p>
+          <button class="btn btn--soft" id="emptyAddBtn" type="button">
+            <svg class="icon"><use href="#i-plus" /></svg>
+            Create an alarm
+          </button>
+        </div>
+
+        <div class="panel-footer">
+          <span class="privacy-note">
+            <svg class="icon"><use href="#i-shield" /></svg>
+            Private by design · saved on this device
+          </span>
+          <button class="text-btn" id="howItWorksBtn" type="button">How alarms work</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Daybreak</span>
+      <span class="footer-dot" aria-hidden="true"></span>
+      <span>Made for slow mornings</span>
+    </footer>
+  </div>
+
+  <!-- Alarm editor -->
+  <div class="overlay sheet-overlay" id="alarmOverlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="alarmSheet">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div>
+          <span class="eyebrow" id="sheetEyebrow">New alarm</span>
+          <h2 id="sheetTitle">Set a time</h2>
+        </div>
+        <button class="icon-btn icon-btn--small" id="closeAlarmBtn" type="button" aria-label="Close">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+
+      <form id="alarmForm" novalidate>
+        <div class="time-field">
+          <label class="sr-only" for="alarmTime">Alarm time</label>
+          <input id="alarmTime" class="time-input" type="time" name="time" required value="07:00" />
+          <span class="time-hint">Tap the time to adjust</span>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="alarmLabel">Label <span>optional</span></label>
+          <input class="text-input" id="alarmLabel" name="label" type="text" maxlength="32" placeholder="Wake up" autocomplete="off" />
+        </div>
+
+        <fieldset class="field fieldset">
+          <legend class="field-label">Repeat</legend>
+          <div class="quick-repeats" id="quickRepeats">
+            <button type="button" class="chip" data-repeat="once">Once</button>
+            <button type="button" class="chip" data-repeat="weekdays">Weekdays</button>
+            <button type="button" class="chip" data-repeat="weekends">Weekends</button>
+            <button type="button" class="chip" data-repeat="everyday">Every day</button>
+          </div>
+          <div class="day-picker" id="dayPicker">
+            <button type="button" class="day-pill" data-day="1" aria-pressed="false" aria-label="Monday"><span>M</span></button>
+            <button type="button" class="day-pill" data-day="2" aria-pressed="false" aria-label="Tuesday"><span>T</span></button>
+            <button type="button" class="day-pill" data-day="3" aria-pressed="false" aria-label="Wednesday"><span>W</span></button>
+            <button type="button" class="day-pill" data-day="4" aria-pressed="false" aria-label="Thursday"><span>T</span></button>
+            <button type="button" class="day-pill" data-day="5" aria-pressed="false" aria-label="Friday"><span>F</span></button>
+            <button type="button" class="day-pill" data-day="6" aria-pressed="false" aria-label="Saturday"><span>S</span></button>
+            <button type="button" class="day-pill" data-day="0" aria-pressed="false" aria-label="Sunday"><span>S</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="field fieldset">
+          <legend class="field-label">Sound</legend>
+          <div class="sound-grid" id="soundGrid">
+            <label class="sound-card" data-sound="sunrise">
+              <input type="radio" name="sound" value="sunrise" checked />
+              <span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="sound-name">Sunrise</span>
+              <span class="sound-sub">Warm &amp; gentle</span>
+              <span class="sound-check"><svg class="icon"><use href="#i-check" /></svg></span>
+            </label>
+            <label class="sound-card" data-sound="chime">
+              <input type="radio" name="sound" value="chime" />
+              <span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="sound-name">Chime</span>
+              <span class="sound-sub">Bright &amp; clear</span>
+              <span class="sound-check"><svg class="icon"><use href="#i-check" /></svg></span>
+            </label>
+            <label class="sound-card" data-sound="pulse">
+              <input type="radio" name="sound" value="pulse" />
+              <span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="sound-name">Pulse</span>
+              <span class="sound-sub">Steady &amp; bold</span>
+              <span class="sound-check"><svg class="icon"><use href="#i-check" /></svg></span>
+            </label>
+          </div>
+          <p class="field-hint" id="soundHint">Tap a sound to hear it.</p>
+        </fieldset>
+
+        <div class="option-grid">
+          <label class="option-card" for="vibrateToggle">
+            <span class="option-icon"><svg class="icon"><use href="#i-vibrate" /></svg></span>
+            <span class="option-copy"><strong>Vibrate</strong><small>If supported</small></span>
+            <span class="switch switch--sm">
+              <input id="vibrateToggle" type="checkbox" checked />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </span>
+          </label>
+          <label class="option-card option-card--select" for="snoozeSelect">
+            <span class="option-icon"><svg class="icon"><use href="#i-snooze" /></svg></span>
+            <span class="option-copy"><strong>Snooze</strong><small>Length</small></span>
+            <select id="snoozeSelect" class="mini-select">
+              <option value="5">5 min</option>
+              <option value="10">10 min</option>
+              <option value="15">15 min</option>
+              <option value="20">20 min</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="sheet-actions">
+          <button class="btn btn--danger-ghost" id="deleteAlarmBtn" type="button" hidden>
+            <svg class="icon"><use href="#i-trash" /></svg>
+            <span>Delete</span>
+          </button>
+          <button class="btn btn--primary btn--save" id="saveAlarmBtn" type="submit">
+            <span id="saveAlarmLabel">Save alarm</span>
+            <svg class="icon"><use href="#i-arrow" /></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div class="overlay sheet-overlay" id="settingsOverlay" hidden>
+    <div class="sheet sheet--settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" id="settingsSheet">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div>
+          <span class="eyebrow">Preferences</span>
+          <h2 id="settingsTitle">Settings</h2>
+        </div>
+        <button class="icon-btn icon-btn--small" id="closeSettingsBtn" type="button" aria-label="Close">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+
+      <div class="settings-list">
+        <div class="setting-row">
+          <div class="setting-copy">
+            <strong>24-hour time</strong>
+            <small>Show 18:30 instead of 6:30 PM</small>
+          </div>
+          <label class="switch">
+            <input id="hour24Toggle" type="checkbox" aria-label="Use 24-hour time" />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="setting-row setting-row--volume">
+          <div class="setting-copy">
+            <strong>Alarm volume</strong>
+            <small>Sound plays at this level</small>
+          </div>
+          <div class="volume-control">
+            <svg class="icon"><use href="#i-volume" /></svg>
+            <input id="volumeRange" type="range" min="0" max="100" step="5" value="75" aria-label="Alarm volume" />
+            <span id="volumeValue">75%</span>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-copy">
+            <strong>Notifications</strong>
+            <small id="notificationStatus">Get a nudge when an alarm rings</small>
+          </div>
+          <button class="btn btn--tiny" id="notificationBtn" type="button">Enable</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-copy">
+            <strong>Stay awake near alarms</strong>
+            <small>Keeps the screen on for 10 min before an alarm</small>
+          </div>
+          <label class="switch">
+            <input id="wakeLockToggle" type="checkbox" checked aria-label="Keep the screen awake near alarms" />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-copy">
+            <strong>Test alarm</strong>
+            <small>Preview the full ringing screen and sound</small>
+          </div>
+          <button class="btn btn--tiny" id="testAlarmBtn" type="button">Play</button>
+        </div>
+      </div>
+
+      <div class="settings-foot">
+        <button class="text-btn text-btn--danger" id="clearAllBtn" type="button">Clear all alarms</button>
+        <span>Daybreak v1.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- How alarms work -->
+  <div class="overlay sheet-overlay" id="infoOverlay" hidden>
+    <div class="sheet sheet--info" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div>
+          <span class="eyebrow">Good to know</span>
+          <h2 id="infoTitle">How alarms work</h2>
+        </div>
+        <button class="icon-btn icon-btn--small" id="closeInfoBtn" type="button" aria-label="Close">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div class="info-body">
+        <div class="info-block">
+          <span class="info-icon"><svg class="icon"><use href="#i-install" /></svg></span>
+          <div>
+            <h3>Install it like an app</h3>
+            <p>Daybreak works offline and installs straight from your browser. On iPhone, use Safari’s Share menu → <strong>Add to Home Screen</strong>.</p>
+          </div>
+        </div>
+        <div class="info-block">
+          <span class="info-icon"><svg class="icon"><use href="#i-alarm" /></svg></span>
+          <div>
+            <h3>Keep it nearby</h3>
+            <p>This is a web app, so your device can pause it in the background. Keep Daybreak open — or recently opened — when an alarm is due, and try the test alarm once.</p>
+          </div>
+        </div>
+        <div class="info-block">
+          <span class="info-icon"><svg class="icon"><use href="#i-shield" /></svg></span>
+          <div>
+            <h3>Yours alone</h3>
+            <p>Alarms, labels and preferences stay in this browser on this device. Nothing is uploaded.</p>
+          </div>
+        </div>
+        <p class="info-note">For wake-ups you absolutely cannot miss, keep your phone’s built-in clock as a backup.</p>
+      </div>
+      <div class="sheet-actions sheet-actions--single">
+        <button class="btn btn--primary" id="infoDoneBtn" type="button">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install -->
+  <div class="overlay sheet-overlay" id="installOverlay" hidden>
+    <div class="sheet sheet--info" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div>
+          <span class="eyebrow">Take it with you</span>
+          <h2 id="installTitle">Install Daybreak</h2>
+        </div>
+        <button class="icon-btn icon-btn--small" id="closeInstallBtn" type="button" aria-label="Close">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div class="install-preview">
+        <span class="install-icon" aria-hidden="true">
+          <span class="install-sun"></span>
+          <span class="install-hand"></span>
+        </span>
+        <div>
+          <strong>Daybreak</strong>
+          <span>Alarm clock · works offline</span>
+        </div>
+      </div>
+      <div class="install-steps" id="installSteps"></div>
+      <p class="install-note" id="installNote">Installing keeps Daybreak one tap away and lets it open without browser clutter.</p>
+      <div class="sheet-actions sheet-actions--single">
+        <button class="btn btn--primary" id="installNowBtn" type="button" hidden>
+          <svg class="icon"><use href="#i-install" /></svg>
+          <span>Install now</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ringing screen -->
+  <div
+    class="ring-screen"
+    id="ringScreen"
+    hidden
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="ringLabel"
+    aria-describedby="ringRepeat"
+    aria-live="assertive"
+  >
+    <div class="ring-glow" aria-hidden="true"></div>
+    <div class="ring-noise" aria-hidden="true"></div>
+    <div class="ring-top">
+      <span class="ring-brand"><span class="ring-brand-dot"></span>daybreak</span>
+      <span class="ring-live" id="ringClock">6:30 AM</span>
+    </div>
+    <div class="ring-content">
+      <div class="ring-visual" aria-hidden="true">
+        <span class="ring-pulse ring-pulse--1"></span>
+        <span class="ring-pulse ring-pulse--2"></span>
+        <span class="ring-pulse ring-pulse--3"></span>
+        <span class="ring-bell"><svg class="icon"><use href="#i-bell" /></svg></span>
+      </div>
+      <p class="ring-eyebrow">Time to rise</p>
+      <h2 class="ring-label" id="ringLabel">Wake up</h2>
+      <div class="ring-time" id="ringTime">6:30 <span>AM</span></div>
+      <p class="ring-repeat" id="ringRepeat">One time</p>
+    </div>
+    <div class="ring-actions" id="ringActions">
+      <button class="ring-btn ring-btn--snooze" id="snoozeBtn" type="button">
+        <span class="ring-btn-icon"><svg class="icon"><use href="#i-snooze" /></svg></span>
+        <span><strong>Snooze</strong><small id="snoozeLabel">5 minutes</small></span>
+      </button>
+      <button class="ring-btn ring-btn--stop" id="stopBtn" type="button">
+        <span class="ring-btn-icon"><svg class="icon"><use href="#i-sun" /></svg></span>
+        <span><strong>I’m awake</strong><small>Stop the alarm</small></span>
+      </button>
+    </div>
+    <p class="ring-foot">Rise gently. You’ve got this.</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-icon"><svg class="icon"><use href="#i-check" /></svg></span>
+    <span class="toast-message" id="toastMessage"></span>
+    <button class="toast-action" id="toastAction" type="button" hidden>Undo</button>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
