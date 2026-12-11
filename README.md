@@ -2,6 +2,8 @@
 
 A calm, offline-first alarm clock you can install from the browser.
 
+**Live app:** <https://adityaa471.github.io/daybreak/>
+
 Daybreak is a static PWA with no build step and no backend. Alarms and preferences stay in `localStorage` on the device.
 
 ## Features
